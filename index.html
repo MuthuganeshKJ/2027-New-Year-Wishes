@@ -154,6 +154,7 @@ window.addEventListener('pointerdown',resumeMusicOnce,{passive:true});
 window.addEventListener('keydown',resumeMusicOnce);
 window.addEventListener('touchstart',resumeMusicOnce,{passive:true});
 function celebrate(){
+  if(document.body.classList.contains('celebrating')) return;
   startMusic();
   document.body.classList.add('celebrating');
   document.getElementById('firstBgVideo').pause();
@@ -163,7 +164,10 @@ function celebrate(){
   document.getElementById('celebration').classList.add('show');
   for(let i=0;i<9;i++)setTimeout(()=>burst(Math.random()*w,Math.random()*h*.72,105),i*105);
 }
-document.getElementById('yearButton').addEventListener('click',celebrate);
+// Any click/tap anywhere on the first screen opens the celebration page.
+document.addEventListener('click',()=>{
+  if(!document.body.classList.contains('celebrating')) celebrate();
+});
 document.getElementById('replay').addEventListener('click',()=>{for(let i=0;i<7;i++)setTimeout(()=>burst(Math.random()*w,Math.random()*h*.72,100),i*95);});
 </script>
 </body>
