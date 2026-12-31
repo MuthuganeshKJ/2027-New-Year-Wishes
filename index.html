@@ -7,11 +7,16 @@
 <style>
   :root { --gold:#ffe66d; --pink:#ff4ecd; --cyan:#4dfcff; }
   * { box-sizing:border-box; }
+  .bg-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; opacity:0; pointer-events:none; transition:opacity .65s ease; filter:saturate(1.35) contrast(1.08); }
+  #firstBgVideo.is-visible { opacity:.5; }
+  body.celebrating #firstBgVideo { opacity:0; }
+  body.celebrating #secondBgVideo { opacity:.5; }
+  .video-shade { position:fixed; inset:0; z-index:0; pointer-events:none; background:linear-gradient(120deg,rgba(3,0,25,.22),rgba(22,0,48,.12),rgba(0,10,38,.24)); }
   html,body { margin:0; width:100%; min-height:100%; overflow:hidden; }
   body {
     font-family: Georgia, "Times New Roman", serif;
     color:#fff; background:linear-gradient(125deg,#08001f 0%,#2400a8 22%,#a00079 46%,#003f9e 70%,#001c3d 100%);
-    background-size:500% 500%; animation:bgShift 12s ease-in-out infinite;
+    background-size:500% 500%; animation:bgShift 7.5s ease-in-out infinite;
     display:grid; place-items:center;
   }
   @keyframes bgShift {
@@ -22,11 +27,11 @@
   body::before,body::after { content:""; position:fixed; left:-55%; width:210%; height:48vh; bottom:-19vh;
     pointer-events:none; z-index:0; border-radius:48% 52% 0 0 / 28% 35% 0 0;
     background:linear-gradient(90deg,rgba(255,0,128,.62),rgba(0,238,255,.58),rgba(255,220,0,.52),rgba(122,0,255,.62),rgba(255,0,128,.62));
-    background-size:200% 100%; filter:blur(5px) saturate(1.6); mix-blend-mode:screen; animation:waveFlow 13s ease-in-out infinite alternate, waveTint 9s linear infinite;
+    background-size:200% 100%; filter:blur(5px) saturate(1.6); mix-blend-mode:screen; animation:waveFlow 7s ease-in-out infinite alternate, waveTint 5s linear infinite;
   }
   body::after { height:38vh; bottom:-21vh; opacity:.75; transform:rotate(8deg);
     background:linear-gradient(90deg,rgba(0,255,170,.55),rgba(255,0,90,.58),rgba(90,30,255,.62),rgba(255,245,0,.5),rgba(0,255,170,.55));
-    animation-duration:18s,12s; animation-direction:alternate,normal;
+    animation-duration:9s,6s; animation-direction:alternate,normal;
   }
   @keyframes waveFlow { from{translate:-5% 0; border-radius:45% 55% 0 0 / 30% 42% 0 0} to{translate:5% -9vh; border-radius:58% 42% 0 0 / 42% 25% 0 0} }
   @keyframes waveTint { to{background-position:200% 0} }
@@ -60,30 +65,33 @@
   .replay { margin-top:28px; border:1px solid rgba(255,255,255,.45); border-radius:99px; padding:12px 22px;
     color:#fff; background:rgba(255,255,255,.08); cursor:pointer; font:600 11px Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
   .replay:hover { background:rgba(255,255,255,.2); }
-  .party-zone { position:relative; display:flex; flex-direction:column; align-items:center; margin:clamp(24px,5vh,54px) auto 0; min-height:190px; }
-  .dancer-stage { position:relative; width:190px; height:170px; display:flex; align-items:center; justify-content:center; }
-  .dancer-glow { position:absolute; width:150px; height:35px; bottom:12px; border-radius:50%; background:radial-gradient(ellipse,#ff35d3aa, #00eaff55 48%,transparent 72%); filter:blur(8px); animation:glowPulse 1s ease-in-out infinite alternate; }
-  @keyframes glowPulse { to{transform:scale(1.25);opacity:.65} }
-  .stick-dancer { position:relative; z-index:1; width:118px; height:150px; overflow:visible; filter:drop-shadow(0 0 8px #00f5ff) drop-shadow(0 0 14px #ff31c8); animation:bodyBounce .48s ease-in-out infinite alternate; }
-  @keyframes bodyBounce { from{transform:translateY(3px) rotate(-5deg)} to{transform:translateY(-9px) rotate(5deg)} }
-  .stick-dancer .limb { fill:none; stroke:#fff; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; }
-  .stick-dancer .head { fill:#ffe66d; stroke:#fff; stroke-width:3; }
-  .arm-left { transform-origin:48px 57px; animation:armLeft .48s ease-in-out infinite alternate; }
-  .arm-right { transform-origin:70px 57px; animation:armRight .48s ease-in-out infinite alternate; }
-  .leg-left { transform-origin:53px 91px; animation:legLeft .48s ease-in-out infinite alternate; }
-  .leg-right { transform-origin:65px 91px; animation:legRight .48s ease-in-out infinite alternate; }
-  @keyframes armLeft { to{transform:rotate(48deg)} } @keyframes armRight { to{transform:rotate(-55deg)} }
-  @keyframes legLeft { to{transform:rotate(-32deg)} } @keyframes legRight { to{transform:rotate(35deg)} }
-  .party-caption { margin-top:5px; font:700 11px Arial,sans-serif; letter-spacing:.3em; text-transform:uppercase; color:#ffe66d; text-shadow:0 0 12px #ff4ecd,0 0 22px #00eaff; }
+  .party-zone { position:relative; display:flex; flex-direction:column; align-items:center; margin:clamp(16px,3vh,34px) auto 0; min-height:150px; }
+  .party-visual { position:relative; width:240px; height:125px; display:flex; align-items:center; justify-content:center; }
+  .equalizer { height:100px; display:flex; align-items:center; gap:7px; filter:drop-shadow(0 0 9px #00eaff) drop-shadow(0 0 16px #ff00b7); }
+  .equalizer i { display:block; width:9px; height:25px; border-radius:9px; background:linear-gradient(to top,#00eaff,#fff000,#ff2caa); animation:eqDance .34s ease-in-out infinite alternate; }
+  .equalizer i:nth-child(2n) { animation-duration:.25s; animation-delay:-.12s; background:linear-gradient(to top,#9b4dff,#00f5ff); }
+  .equalizer i:nth-child(3n) { animation-duration:.42s; animation-delay:-.2s; }
+  .equalizer i:nth-child(4n) { animation-duration:.29s; animation-delay:-.08s; }
+  .equalizer i:nth-child(1),.equalizer i:nth-child(11) { height:35px; }
+  @keyframes eqDance { from{transform:scaleY(.35);filter:hue-rotate(0deg)} to{transform:scaleY(2.5);filter:hue-rotate(70deg)} }
+  .neon-orbit { position:absolute; font-size:34px; color:#ffe66d; text-shadow:0 0 12px #ff00c8,0 0 25px #00eaff; animation:orbitSpin .85s linear infinite; }
+  .orbit-one { left:18px; top:13px; }
+  .orbit-two { right:18px; bottom:10px; color:#4dfcff; animation-direction:reverse; animation-duration:1.1s; }
+  @keyframes orbitSpin { to{transform:rotate(360deg) scale(1.25)} }
+  .party-burst { position:absolute; font-size:62px; color:#ff4ecd; opacity:.8; text-shadow:0 0 18px #ff4ecd,0 0 32px #ffe66d; animation:burstPop .55s ease-in-out infinite alternate; }
+  @keyframes burstPop { from{transform:scale(.65) rotate(0deg);opacity:.55} to{transform:scale(1.12) rotate(45deg);opacity:1} }
+  .party-caption { margin-top:0; font:800 11px Arial,sans-serif; letter-spacing:.3em; text-transform:uppercase; color:#ffe66d; text-shadow:0 0 12px #ff4ecd,0 0 22px #00eaff; animation:captionPulse .55s ease-in-out infinite alternate; }
   .party-caption span { color:#4dfcff; }
-  @media(max-width:500px){ .eyebrow{letter-spacing:.22em} .hint{letter-spacing:.12em} .party-zone{margin-top:20px;min-height:150px}.dancer-stage{height:145px}.stick-dancer{transform:scale(.9)}.party-caption{font-size:9px;letter-spacing:.2em} }
-  @media(prefers-reduced-motion:reduce){body,body::before,body::after,#yearButton,.sparkle,.stick-dancer,.arm-left,.arm-right,.leg-left,.leg-right,.dancer-glow{animation:none}}
+  @keyframes captionPulse { to{transform:scale(1.06);filter:brightness(1.6)} }
+  @media(max-width:500px){ .eyebrow{letter-spacing:.22em} .hint{letter-spacing:.12em} .party-zone{margin-top:12px;min-height:130px}.party-visual{transform:scale(.88);height:110px}.party-caption{font-size:9px;letter-spacing:.2em} }
+  @media(prefers-reduced-motion:reduce){body,body::before,body::after,#yearButton,.sparkle,.equalizer i,.neon-orbit,.party-burst,.party-caption{animation:none}}
   .footer { position:fixed; bottom:18px; left:0; right:0; text-align:center; z-index:2; color:#ffffff; text-shadow:0 0 9px #00eaff; font:10px Arial,sans-serif; letter-spacing:.18em; }
-  @media(max-width:500px){ .eyebrow{letter-spacing:.22em} .hint{letter-spacing:.12em} .party-zone{margin-top:20px;min-height:150px}.disco-wrap{width:105px;height:105px}.disco-string{height:28px}.party-caption{font-size:9px;letter-spacing:.2em} }
-  @media(prefers-reduced-motion:reduce){body,body::before,body::after,#yearButton,.sparkle,.disco-ball,.light-beam{animation:none}}
 </style>
 </head>
 <body>
+<video id="firstBgVideo" class="bg-video is-visible" src="BG.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+<video id="secondBgVideo" class="bg-video" src="boys-dancing.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+<div class="video-shade"></div>
 <canvas id="sky"></canvas><div class="stars"></div>
 <audio id="bgMusic" src="new-year-music.mp3" loop preload="auto" autoplay></audio>
 <main>
@@ -94,17 +102,13 @@
     <h1>Happy New Year! <span class="sparkle">✧</span></h1>
     <p>May 2027 bring you endless happiness, beautiful surprises, bold dreams and a thousand reasons to smile. Here’s to fresh starts and unforgettable memories!</p>
     <button class="replay" id="replay">Celebrate again ✦</button>
-    <div class="party-zone" aria-label="A colourful animated stick figure dancing">
-      <div class="dancer-stage">
-        <div class="dancer-glow"></div>
-        <svg class="stick-dancer" viewBox="0 0 118 150" role="img" aria-label="Dancing stick figure">
-          <circle class="head" cx="59" cy="25" r="14" />
-          <path class="limb" d="M59 40 L59 88" />
-          <path class="limb arm-left" d="M59 54 L39 69 L24 48" />
-          <path class="limb arm-right" d="M59 54 L79 68 L96 45" />
-          <path class="limb leg-left" d="M59 88 L42 115 L28 137" />
-          <path class="limb leg-right" d="M59 88 L77 112 L91 135" />
-        </svg>
+    <div class="party-zone" aria-label="Fast colourful party equalizer animation">
+      <div class="party-visual" aria-hidden="true">
+        <div class="neon-orbit orbit-one">✦</div><div class="neon-orbit orbit-two">✧</div>
+        <div class="equalizer">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="party-burst">✷</div>
       </div>
       <div class="party-caption">Dance <span>•</span> Shine <span>•</span> Celebrate</div>
     </div>
@@ -131,7 +135,8 @@ function animate(){
   }ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(animate);
 }animate();
 let last=0;
-addEventListener('pointermove',e=>{if(!active)return;const now=performance.now();if(now-last>45){burst(e.clientX,e.clientY,24);last=now;}});
+addEventListener('pointermove',e=>{if(!active)return;const now=performance.now();if(now-last>28){burst(e.clientX,e.clientY,32);last=now;}});
+const firstVideo=document.getElementById('firstBgVideo'); firstVideo.play().catch(()=>{});
 const bgMusic=document.getElementById('bgMusic');
 // Try autoplay immediately. Browsers may block audible autoplay until the visitor interacts.
 async function startMusic(){
@@ -150,13 +155,16 @@ window.addEventListener('keydown',resumeMusicOnce);
 window.addEventListener('touchstart',resumeMusicOnce,{passive:true});
 function celebrate(){
   startMusic();
+  document.body.classList.add('celebrating');
+  document.getElementById('firstBgVideo').pause();
+  const secondVideo=document.getElementById('secondBgVideo'); secondVideo.play().catch(()=>{});
   active=true;document.getElementById('yearButton').style.display='none';
   document.getElementById('hint').style.display='none';
   document.getElementById('celebration').classList.add('show');
-  for(let i=0;i<9;i++)setTimeout(()=>burst(Math.random()*w,Math.random()*h*.72,105),i*170);
+  for(let i=0;i<9;i++)setTimeout(()=>burst(Math.random()*w,Math.random()*h*.72,105),i*105);
 }
 document.getElementById('yearButton').addEventListener('click',celebrate);
-document.getElementById('replay').addEventListener('click',()=>{for(let i=0;i<7;i++)setTimeout(()=>burst(Math.random()*w,Math.random()*h*.72,100),i*150);});
+document.getElementById('replay').addEventListener('click',()=>{for(let i=0;i<7;i++)setTimeout(()=>burst(Math.random()*w,Math.random()*h*.72,100),i*95);});
 </script>
 </body>
 </html>
