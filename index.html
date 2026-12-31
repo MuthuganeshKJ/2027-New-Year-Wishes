@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027!</title>
+<style>
+  :root { --gold:#ffe66d; --pink:#ff4ecd; --cyan:#4dfcff; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; width:100%; min-height:100%; overflow:hidden; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color:#fff; background:linear-gradient(125deg,#08001f 0%,#2400a8 22%,#a00079 46%,#003f9e 70%,#001c3d 100%);
+    background-size:500% 500%; animation:bgShift 12s ease-in-out infinite;
+    display:grid; place-items:center;
+  }
+  @keyframes bgShift {
+    0%{background-position:0% 50%} 25%{background-position:70% 20%}
+    50%{background-position:100% 70%} 75%{background-position:25% 100%} 100%{background-position:0% 50%}
+  }
+  /* Flowing, colourful wave layers behind both screens */
+  body::before,body::after { content:""; position:fixed; left:-55%; width:210%; height:48vh; bottom:-19vh;
+    pointer-events:none; z-index:0; border-radius:48% 52% 0 0 / 28% 35% 0 0;
+    background:linear-gradient(90deg,rgba(255,0,128,.62),rgba(0,238,255,.58),rgba(255,220,0,.52),rgba(122,0,255,.62),rgba(255,0,128,.62));
+    background-size:200% 100%; filter:blur(5px) saturate(1.6); mix-blend-mode:screen; animation:waveFlow 13s ease-in-out infinite alternate, waveTint 9s linear infinite;
+  }
+  body::after { height:38vh; bottom:-21vh; opacity:.75; transform:rotate(8deg);
+    background:linear-gradient(90deg,rgba(0,255,170,.55),rgba(255,0,90,.58),rgba(90,30,255,.62),rgba(255,245,0,.5),rgba(0,255,170,.55));
+    animation-duration:18s,12s; animation-direction:alternate,normal;
+  }
+  @keyframes waveFlow { from{translate:-5% 0; border-radius:45% 55% 0 0 / 30% 42% 0 0} to{translate:5% -9vh; border-radius:58% 42% 0 0 / 42% 25% 0 0} }
+  @keyframes waveTint { to{background-position:200% 0} }
+  #sky { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+  .stars { position:fixed; inset:0; z-index:1; pointer-events:none;
+    background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#a7f7ff 1px,transparent 1.5px);
+    background-size:83px 83px,127px 127px; background-position:0 0,38px 51px; opacity:.35; }
+  main { position:relative; z-index:2; text-align:center; padding:24px; width:min(900px,100%); }
+  .eyebrow { letter-spacing:.38em; text-transform:uppercase; font:600 11px/1.5 Arial,sans-serif; color:#ffffff; text-shadow:0 0 12px #00eaff; margin-bottom:18px; }
+  #yearButton {
+    display:block; margin:0 auto; border:0; background:none; cursor:pointer;
+    font:900 clamp(6rem,22vw,15rem)/.9 Arial,sans-serif; letter-spacing:-.085em;
+    color:transparent; -webkit-text-stroke:2px rgba(255,255,255,.85);
+    background:linear-gradient(120deg,#ffffff 0%,#fff000 18%,#ff3b00 38%,#ff00c8 58%,#8b00ff 76%,#00f5ff 100%);
+    -webkit-background-clip:text; background-clip:text;
+    filter:drop-shadow(0 0 18px #ff00b7) drop-shadow(0 0 42px #00eaff) drop-shadow(0 0 65px #ffe600);
+    animation:breathe 2.1s ease-in-out infinite;
+    transition:transform .45s ease, filter .45s ease;
+  }
+  #yearButton:hover { filter:drop-shadow(0 0 28px #ff4ecd) drop-shadow(0 0 55px #4dfcff); }
+  @keyframes breathe { 0%,100%{transform:scale(.91)} 50%{transform:scale(1.06)} }
+  .hint { margin-top:26px; color:#ffffff; text-shadow:0 0 10px #ff00c8,0 0 18px #00eaff; font:500 12px Arial,sans-serif; letter-spacing:.22em; text-transform:uppercase; animation:blink 1.8s ease-in-out infinite; }
+  @keyframes blink { 50%{opacity:.45} }
+  #celebration { opacity:0; transform:translateY(22px) scale(.96); pointer-events:none; transition:opacity .9s ease,transform .9s ease; }
+  #celebration.show { opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
+  #celebration h1 { margin:0; font-size:clamp(2.5rem,8vw,5.8rem); line-height:1.05; color:#fff4b0;
+    text-shadow:0 0 12px #ffbd59,0 0 32px #ff4ecd,0 0 65px #7b5cff; }
+  #celebration p { font:500 clamp(1rem,2.2vw,1.25rem)/1.7 Arial,sans-serif; color:#ffffff; text-shadow:0 1px 8px #12002f; max-width:610px; margin:20px auto 0; }
+  .sparkle { display:inline-block; color:#ffdb70; animation:twinkle 1.3s ease-in-out infinite alternate; }
+  @keyframes twinkle { to{transform:scale(1.35) rotate(18deg);filter:brightness(1.8)} }
+  .replay { margin-top:28px; border:1px solid rgba(255,255,255,.45); border-radius:99px; padding:12px 22px;
+    color:#fff; background:rgba(255,255,255,.08); cursor:pointer; font:600 11px Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
+  .replay:hover { background:rgba(255,255,255,.2); }
+  .party-zone { position:relative; display:flex; flex-direction:column; align-items:center; margin:clamp(24px,5vh,54px) auto 0; min-height:190px; }
+  .dancer-stage { position:relative; width:190px; height:170px; display:flex; align-items:center; justify-content:center; }
+  .dancer-glow { position:absolute; width:150px; height:35px; bottom:12px; border-radius:50%; background:radial-gradient(ellipse,#ff35d3aa, #00eaff55 48%,transparent 72%); filter:blur(8px); animation:glowPulse 1s ease-in-out infinite alternate; }
+  @keyframes glowPulse { to{transform:scale(1.25);opacity:.65} }
+  .stick-dancer { position:relative; z-index:1; width:118px; height:150px; overflow:visible; filter:drop-shadow(0 0 8px #00f5ff) drop-shadow(0 0 14px #ff31c8); animation:bodyBounce .48s ease-in-out infinite alternate; }
+  @keyframes bodyBounce { from{transform:translateY(3px) rotate(-5deg)} to{transform:translateY(-9px) rotate(5deg)} }
+  .stick-dancer .limb { fill:none; stroke:#fff; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; }
+  .stick-dancer .head { fill:#ffe66d; stroke:#fff; stroke-width:3; }
+  .arm-left { transform-origin:48px 57px; animation:armLeft .48s ease-in-out infinite alternate; }
+  .arm-right { transform-origin:70px 57px; animation:armRight .48s ease-in-out infinite alternate; }
+  .leg-left { transform-origin:53px 91px; animation:legLeft .48s ease-in-out infinite alternate; }
+  .leg-right { transform-origin:65px 91px; animation:legRight .48s ease-in-out infinite alternate; }
+  @keyframes armLeft { to{transform:rotate(48deg)} } @keyframes armRight { to{transform:rotate(-55deg)} }
+  @keyframes legLeft { to{transform:rotate(-32deg)} } @keyframes legRight { to{transform:rotate(35deg)} }
+  .party-caption { margin-top:5px; font:700 11px Arial,sans-serif; letter-spacing:.3em; text-transform:uppercase; color:#ffe66d; text-shadow:0 0 12px #ff4ecd,0 0 22px #00eaff; }
+  .party-caption span { color:#4dfcff; }
+  @media(max-width:500px){ .eyebrow{letter-spacing:.22em} .hint{letter-spacing:.12em} .party-zone{margin-top:20px;min-height:150px}.dancer-stage{height:145px}.stick-dancer{transform:scale(.9)}.party-caption{font-size:9px;letter-spacing:.2em} }
+  @media(prefers-reduced-motion:reduce){body,body::before,body::after,#yearButton,.sparkle,.stick-dancer,.arm-left,.arm-right,.leg-left,.leg-right,.dancer-glow{animation:none}}
+  .footer { position:fixed; bottom:18px; left:0; right:0; text-align:center; z-index:2; color:#ffffff; text-shadow:0 0 9px #00eaff; font:10px Arial,sans-serif; letter-spacing:.18em; }
+  @media(max-width:500px){ .eyebrow{letter-spacing:.22em} .hint{letter-spacing:.12em} .party-zone{margin-top:20px;min-height:150px}.disco-wrap{width:105px;height:105px}.disco-string{height:28px}.party-caption{font-size:9px;letter-spacing:.2em} }
+  @media(prefers-reduced-motion:reduce){body,body::before,body::after,#yearButton,.sparkle,.disco-ball,.light-beam{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><div class="stars"></div>
+<audio id="bgMusic" src="new-year-music.mp3" loop preload="auto" autoplay></audio>
+<main>
+  <div class="eyebrow">A new chapter • A brighter beginning</div>
+  <button id="yearButton" aria-label="Click to celebrate New Year 2027">2027</button>
+  <div class="hint" id="hint">✦ Tap the year to begin the celebration ✦</div>
+  <section id="celebration" aria-live="polite">
+    <h1>Happy New Year! <span class="sparkle">✧</span></h1>
+    <p>May 2027 bring you endless happiness, beautiful surprises, bold dreams and a thousand reasons to smile. Here’s to fresh starts and unforgettable memories!</p>
+    <button class="replay" id="replay">Celebrate again ✦</button>
+    <div class="party-zone" aria-label="A colourful animated stick figure dancing">
+      <div class="dancer-stage">
+        <div class="dancer-glow"></div>
+        <svg class="stick-dancer" viewBox="0 0 118 150" role="img" aria-label="Dancing stick figure">
+          <circle class="head" cx="59" cy="25" r="14" />
+          <path class="limb" d="M59 40 L59 88" />
+          <path class="limb arm-left" d="M59 54 L39 69 L24 48" />
+          <path class="limb arm-right" d="M59 54 L79 68 L96 45" />
+          <path class="limb leg-left" d="M59 88 L42 115 L28 137" />
+          <path class="limb leg-right" d="M59 88 L77 112 L91 135" />
+        </svg>
+      </div>
+      <div class="party-caption">Dance <span>•</span> Shine <span>•</span> Celebrate</div>
+    </div>
+  </section>
+</main>
+<div class="footer">CHEERS TO 2027 · MAKE EVERY MOMENT SHINE</div>
+<script>
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');
+let w,h,particles=[],active=false,mouseReady=false;
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=innerWidth;h=innerHeight;}
+addEventListener('resize',resize);resize();
+const colors=['#ff4ecd','#ffe66d','#4dfcff','#9b7bff','#ff795e','#7dff9b','#ffffff'];
+function burst(x,y,count=85){
+  const color=colors[Math.floor(Math.random()*colors.length)];
+  for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,s=1.2+Math.random()*5.2;
+    particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:45+Math.random()*35,max:80,size:1.2+Math.random()*2.5,color,gravity:.035+Math.random()*.025});}
+}
+function animate(){
+  ctx.clearRect(0,0,w,h);
+  for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.gravity;p.vx*=.986;p.life--;
+    ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowBlur=12;ctx.shadowColor=p.color;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+    if(p.life<=0)particles.splice(i,1);
+  }ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(animate);
+}animate();
+let last=0;
+addEventListener('pointermove',e=>{if(!active)return;const now=performance.now();if(now-last>45){burst(e.clientX,e.clientY,24);last=now;}});
+const bgMusic=document.getElementById('bgMusic');
+// Try autoplay immediately. Browsers may block audible autoplay until the visitor interacts.
+async function startMusic(){
+  try { await bgMusic.play(); }
+  catch(err) { /* A first tap/click/key press will retry playback. */ }
+}
+startMusic();
+const resumeMusicOnce=()=>{
+  if(bgMusic.paused) startMusic();
+  window.removeEventListener('pointerdown',resumeMusicOnce);
+  window.removeEventListener('keydown',resumeMusicOnce);
+  window.removeEventListener('touchstart',resumeMusicOnce);
+};
+window.addEventListener('pointerdown',resumeMusicOnce,{passive:true});
+window.addEventListener('keydown',resumeMusicOnce);
+window.addEventListener('touchstart',resumeMusicOnce,{passive:true});
+function celebrate(){
+  startMusic();
+  active=true;document.getElementById('yearButton').style.display='none';
+  document.getElementById('hint').style.display='none';
+  document.getElementById('celebration').classList.add('show');
+  for(let i=0;i<9;i++)setTimeout(()=>burst(Math.random()*w,Math.random()*h*.72,105),i*170);
+}
+document.getElementById('yearButton').addEventListener('click',celebrate);
+document.getElementById('replay').addEventListener('click',()=>{for(let i=0;i<7;i++)setTimeout(()=>burst(Math.random()*w,Math.random()*h*.72,100),i*150);});
+</script>
+</body>
+</html>
